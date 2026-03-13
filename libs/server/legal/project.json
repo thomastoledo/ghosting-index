@@ -1,0 +1,32 @@
+{
+  "name": "legal",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/server/legal/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/server/legal",
+        "main": "libs/server/legal/src/index.ts",
+        "tsConfig": "libs/server/legal/tsconfig.lib.json",
+        "assets": [
+          "libs/server/legal/*.md"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "libs/server/legal/jest.config.cts"
+      }
+    }
+  }
+}

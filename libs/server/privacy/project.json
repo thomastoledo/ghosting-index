@@ -1,0 +1,32 @@
+{
+  "name": "privacy",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/server/privacy/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/server/privacy",
+        "main": "libs/server/privacy/src/index.ts",
+        "tsConfig": "libs/server/privacy/tsconfig.lib.json",
+        "assets": [
+          "libs/server/privacy/*.md"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "libs/server/privacy/jest.config.cts"
+      }
+    }
+  }
+}

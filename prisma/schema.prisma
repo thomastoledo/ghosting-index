@@ -1,0 +1,521 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  MODERATOR
+  ADMIN
+  COMPANY_REPRESENTATIVE
+}
+
+enum UserStatus {
+  ACTIVE
+  LOCKED
+  PENDING_VERIFICATION
+  DISABLED
+}
+
+enum TokenPurpose {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+enum CompanyRepresentativeVerificationMethod {
+  ADMIN_APPROVED
+  DOMAIN_EMAIL
+  DNS_TXT
+  KYC_PLACEHOLDER
+}
+
+enum CompanyRepresentativeVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  REVOKED
+}
+
+enum ContractType {
+  PERMANENT
+  TEMPORARY
+  INTERNSHIP
+  FREELANCE
+  APPRENTICESHIP
+  OTHER
+}
+
+enum ApplicationSource {
+  COMPANY_SITE
+  JOB_BOARD
+  REFERRAL
+  RECRUITER
+  CAMPUS
+  OTHER
+}
+
+enum ApplicationKind {
+  DIRECT_APPLICATION
+  OUTREACH
+  INTERNAL_REFERRAL
+  TALENT_POOL
+  OTHER
+}
+
+enum SubmissionFinalStatus {
+  NO_RESPONSE
+  REJECTED
+  OFFER
+  ACCEPTED
+  WITHDRAWN
+  PROCESS_PAUSED
+  OTHER
+}
+
+enum SalaryVisible {
+  YES
+  NO
+  PARTIAL
+  UNKNOWN
+}
+
+enum TestType {
+  NONE
+  TAKE_HOME
+  LIVE_CODING
+  PSYCHOMETRIC
+  PANEL
+  ASSIGNMENT
+  OTHER
+}
+
+enum TestDurationBucket {
+  NONE
+  UNDER_1_HOUR
+  ONE_TO_THREE_HOURS
+  FOUR_TO_EIGHT_HOURS
+  OVER_8_HOURS
+  UNKNOWN
+}
+
+enum TriState {
+  YES
+  NO
+  UNKNOWN
+}
+
+enum FeedbackLevel {
+  NONE
+  GENERIC
+  LIMITED
+  DETAILED
+}
+
+enum MeetingsRescheduledBucket {
+  NONE
+  ONCE
+  TWICE
+  THREE_OR_MORE
+  UNKNOWN
+}
+
+enum EvidenceStatus {
+  NONE
+  ATTACHED
+  REQUESTED
+  UNDER_REVIEW
+  ACCEPTED
+  REJECTED
+}
+
+enum ModerationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  ESCALATED
+  NEEDS_MORE_INFO
+}
+
+enum ModerationDecision {
+  ACCEPT
+  REJECT
+  ESCALATE
+  REQUEST_MORE_INFO
+}
+
+enum ModerationReasonCode {
+  STRUCTURED_EVIDENCE_ACCEPTED
+  INSUFFICIENT_EVIDENCE
+  PERSONAL_DATA_RISK
+  DUPLICATE_SUBMISSION
+  ABUSIVE_PATTERN
+  LEGAL_ESCALATION
+  COMPANY_DISPUTE
+  OTHER
+}
+
+enum LegalEscalationState {
+  NONE
+  REVIEW
+  LEGAL_HOLD
+  EXTERNAL_COUNSEL
+}
+
+enum RedactionStatus {
+  NOT_REQUIRED
+  PENDING
+  REDACTED
+  FAILED
+}
+
+enum ScanStatus {
+  PENDING
+  CLEAN
+  FLAGGED
+  FAILED
+}
+
+enum CompanyResponseStatus {
+  DRAFT
+  PUBLISHED
+  HIDDEN
+}
+
+enum CompanyDisputeCategory {
+  ACCURACY
+  METHODOLOGY
+  DUPLICATE
+  LEGAL
+  PRIVACY
+  OTHER
+}
+
+enum CompanyDisputeStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+  REJECTED
+  ESCALATED
+}
+
+enum ConfidenceLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum SnapshotLabel {
+  RESPECTFUL
+  CORRECT
+  OPAQUE
+  PROBLEMATIC
+}
+
+enum PrivacyRequestType {
+  EXPORT
+  DELETE_ACCOUNT
+  RECTIFICATION
+  LIMIT_PROCESSING
+}
+
+enum PrivacyRequestStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+}
+
+enum AbuseSignalType {
+  DUPLICATE_PATTERN
+  RATE_LIMIT_TRIGGER
+  SUSPICIOUS_IP
+  SUSPICIOUS_ACCOUNT
+  MANUAL_FLAG
+}
+
+model User {
+  id                   String                @id @default(uuid()) @db.Uuid
+  email                String                @unique
+  passwordHash         String
+  emailVerifiedAt      DateTime?
+  role                 UserRole              @default(USER)
+  status               UserStatus            @default(PENDING_VERIFICATION)
+  mfaEnabled           Boolean               @default(false)
+  failedLoginAttempts  Int                   @default(0)
+  lockedUntil          DateTime?
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  deletedAt            DateTime?
+  mfa                  UserMfa?
+  refreshTokens        RefreshToken[]
+  tokens               UserToken[]
+  submissions          Submission[]
+  companyRepresentings CompanyRepresentative[]
+  moderationReviews    ModerationReview[]    @relation("ModerationReviewer")
+  companyResponses     CompanyResponse[]     @relation("CompanyResponseAuthor")
+  companyDisputes      CompanyDispute[]      @relation("CompanyDisputeRaisedBy")
+  auditLogs            AuditLog[]            @relation("AuditActor")
+  privacyRequests      PrivacyRequest[]
+  abuseSignals         AbuseSignal[]
+
+  @@index([status, deletedAt])
+}
+
+model UserMfa {
+  id                     String   @id @default(uuid()) @db.Uuid
+  userId                 String   @unique @db.Uuid
+  secretEncrypted        String
+  recoveryCodesEncrypted String
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String
+  expiresAt DateTime
+  revokedAt DateTime?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model UserToken {
+  id         String       @id @default(uuid()) @db.Uuid
+  userId     String       @db.Uuid
+  purpose    TokenPurpose
+  tokenHash  String
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime     @default(now())
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose])
+  @@index([purpose, tokenHash])
+}
+
+model Company {
+  id              String                  @id @default(uuid()) @db.Uuid
+  name            String
+  slug            String                  @unique
+  website         String?
+  domain          String?
+  countryCode     String?
+  isClaimed       Boolean                 @default(false)
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  deletedAt       DateTime?
+  representatives CompanyRepresentative[]
+  submissions     Submission[]
+  responses       CompanyResponse[]
+  disputes        CompanyDispute[]
+  snapshots       CompanySnapshot[]
+
+  @@index([name])
+  @@index([domain])
+  @@index([countryCode])
+}
+
+model CompanyRepresentative {
+  id                 String                                   @id @default(uuid()) @db.Uuid
+  companyId          String                                   @db.Uuid
+  userId             String                                   @db.Uuid
+  verificationMethod CompanyRepresentativeVerificationMethod
+  verificationStatus CompanyRepresentativeVerificationStatus  @default(PENDING)
+  verifiedAt         DateTime?
+  createdAt          DateTime                                 @default(now())
+  company            Company                                  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user               User                                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, userId])
+  @@index([verificationStatus, createdAt])
+}
+
+model Submission {
+  id                        String                    @id @default(uuid()) @db.Uuid
+  userId                    String                    @db.Uuid
+  companyId                 String                    @db.Uuid
+  countryCode               String
+  city                      String?
+  jobTitle                  String
+  contractType              ContractType
+  applicationSource         ApplicationSource
+  applicationKind           ApplicationKind
+  appliedAt                 DateTime
+  firstResponseAt           DateTime?
+  lastInteractionAt         DateTime?
+  finalStatus               SubmissionFinalStatus
+  salaryVisible             SalaryVisible
+  stageCount                Int
+  testType                  TestType
+  testDurationBucket        TestDurationBucket
+  testCompensated           TriState
+  feedbackLevel             FeedbackLevel
+  announcedDelayRespected   TriState
+  meetingsRescheduledBucket MeetingsRescheduledBucket
+  internalNote              String?
+  evidenceStatus            EvidenceStatus            @default(NONE)
+  moderationStatus          ModerationStatus          @default(PENDING)
+  legalEscalationState      LegalEscalationState      @default(NONE)
+  verificationWeight        Decimal                   @default(0) @db.Decimal(5, 2)
+  riskScore                 Decimal                   @default(0) @db.Decimal(5, 2)
+  publishedEligible         Boolean                   @default(false)
+  createdAt                 DateTime                  @default(now())
+  updatedAt                 DateTime                  @updatedAt
+  deletedAt                 DateTime?
+  user                      User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company                   Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  evidences                 SubmissionEvidence[]
+  moderationReviews         ModerationReview[]
+  companyDisputes           CompanyDispute[]
+  abuseSignals              AbuseSignal[]
+
+  @@index([userId, createdAt])
+  @@index([companyId, moderationStatus, deletedAt])
+  @@index([companyId, appliedAt])
+}
+
+model SubmissionEvidence {
+  id               String          @id @default(uuid()) @db.Uuid
+  submissionId     String          @db.Uuid
+  storageKey       String
+  originalFilename String
+  mimeType         String
+  fileSize         Int
+  checksum         String
+  redactionStatus  RedactionStatus @default(PENDING)
+  scanStatus       ScanStatus      @default(PENDING)
+  retentionUntil   DateTime
+  createdAt        DateTime        @default(now())
+  deletedAt        DateTime?
+  submission       Submission      @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, deletedAt])
+}
+
+model ModerationReview {
+  id              String               @id @default(uuid()) @db.Uuid
+  submissionId    String               @db.Uuid
+  moderatorId     String               @db.Uuid
+  decision        ModerationDecision
+  reasonCode      ModerationReasonCode
+  internalComment String?
+  createdAt       DateTime             @default(now())
+  submission      Submission           @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  moderator       User                 @relation("ModerationReviewer", fields: [moderatorId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+  @@index([moderatorId, createdAt])
+}
+
+model CompanyResponse {
+  id           String                @id @default(uuid()) @db.Uuid
+  companyId    String                @db.Uuid
+  authorUserId String                @db.Uuid
+  status       CompanyResponseStatus @default(DRAFT)
+  body         String
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  company      Company               @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  authorUser   User                  @relation("CompanyResponseAuthor", fields: [authorUserId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, status])
+}
+
+model CompanySnapshot {
+  id                String          @id @default(uuid()) @db.Uuid
+  companyId         String          @db.Uuid
+  computedAt        DateTime        @default(now())
+  methodologyVersion String
+  rollingWindowDays Int
+  sampleSize        Int
+  verifiedSampleSize Int
+  confidenceLevel   ConfidenceLevel
+  responseRate      Decimal         @db.Decimal(5, 2)
+  ghostingRate      Decimal         @db.Decimal(5, 2)
+  medianResponseDays Decimal        @db.Decimal(6, 2)
+  feedbackRate      Decimal         @db.Decimal(5, 2)
+  transparencyRate  Decimal         @db.Decimal(5, 2)
+  burdenScore       Decimal         @db.Decimal(5, 2)
+  finalIndex        Decimal         @db.Decimal(5, 2)
+  label             SnapshotLabel
+  isPublic          Boolean         @default(false)
+  company           Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  disputes          CompanyDispute[]
+
+  @@index([companyId, computedAt])
+  @@index([companyId, isPublic, computedAt])
+}
+
+model CompanyDispute {
+  id             String                 @id @default(uuid()) @db.Uuid
+  companyId      String                 @db.Uuid
+  submissionId   String?                @db.Uuid
+  snapshotId     String?                @db.Uuid
+  raisedByUserId String                 @db.Uuid
+  category       CompanyDisputeCategory
+  description    String
+  status         CompanyDisputeStatus   @default(OPEN)
+  resolution     String?
+  createdAt      DateTime               @default(now())
+  updatedAt      DateTime               @updatedAt
+  company        Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  submission     Submission?            @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  snapshot       CompanySnapshot?       @relation(fields: [snapshotId], references: [id], onDelete: SetNull)
+  raisedByUser   User                   @relation("CompanyDisputeRaisedBy", fields: [raisedByUserId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, status, createdAt])
+}
+
+model AuditLog {
+  id         String    @id @default(uuid()) @db.Uuid
+  actorUserId String?  @db.Uuid
+  actorRole  UserRole?
+  actionType String
+  entityType String
+  entityId   String?
+  metadataJson Json
+  createdAt  DateTime  @default(now())
+  actorUser  User?     @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model PrivacyRequest {
+  id             String               @id @default(uuid()) @db.Uuid
+  userId         String               @db.Uuid
+  type           PrivacyRequestType
+  status         PrivacyRequestStatus @default(OPEN)
+  requestedAt    DateTime             @default(now())
+  resolvedAt     DateTime?
+  resolutionNote String?
+  user           User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, requestedAt])
+  @@index([userId, requestedAt])
+}
+
+model AbuseSignal {
+  id           String          @id @default(uuid()) @db.Uuid
+  userId       String?         @db.Uuid
+  submissionId String?         @db.Uuid
+  signalType   AbuseSignalType
+  score        Decimal         @db.Decimal(5, 2)
+  metadataJson Json
+  createdAt    DateTime        @default(now())
+  user         User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  submission   Submission?     @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([submissionId, createdAt])
+}

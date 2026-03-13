@@ -1,0 +1,69 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ghosting-index/shared/constants": [
+        "libs/shared/constants/src/index.ts"
+      ],
+      "@ghosting-index/shared/types": [
+        "libs/shared/types/src/index.ts"
+      ],
+      "@ghosting-index/shared/util": [
+        "libs/shared/util/src/index.ts"
+      ],
+      "@ghosting-index/shared/validation": [
+        "libs/shared/validation/src/index.ts"
+      ],
+      "@ghosting-index/api-app": [
+        "apps/api/src/app/app.module.ts"
+      ],
+      "@ghosting-index/server/core": [
+        "libs/server/core/src/index.ts"
+      ],
+      "@ghosting-index/server/auth": [
+        "libs/server/auth/src/index.ts"
+      ],
+      "@ghosting-index/server/companies": [
+        "libs/server/companies/src/index.ts"
+      ],
+      "@ghosting-index/server/submissions": [
+        "libs/server/submissions/src/index.ts"
+      ],
+      "@ghosting-index/server/moderation": [
+        "libs/server/moderation/src/index.ts"
+      ],
+      "@ghosting-index/server/scoring": [
+        "libs/server/scoring/src/index.ts"
+      ],
+      "@ghosting-index/server/legal": [
+        "libs/server/legal/src/index.ts"
+      ],
+      "@ghosting-index/server/privacy": [
+        "libs/server/privacy/src/index.ts"
+      ],
+      "@ghosting-index/server/audit": [
+        "libs/server/audit/src/index.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

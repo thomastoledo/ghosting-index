@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ghosting_index
+          POSTGRES_USER: ghosting_index
+          POSTGRES_PASSWORD: ghosting_index
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ghosting_index -d ghosting_index"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      NODE_ENV: test
+      PORT: 3000
+      DATABASE_URL: postgresql://ghosting_index:ghosting_index@localhost:5432/ghosting_index?schema=public
+      APP_BASE_URL: http://localhost:3000
+      WEB_BASE_URL: http://localhost:4200
+      JWT_ACCESS_SECRET: ci-access-secret-ci-access-secret-123456
+      JWT_REFRESH_SECRET: ci-refresh-secret-ci-refresh-secret-1234
+      ENCRYPTION_KEY: ci-encryption-key-ci-encryption-key-1234
+      COOKIE_SECURE: false
+      MIN_PUBLIC_SAMPLE_SIZE: 5
+      SCORING_ROLLING_WINDOW_DAYS: 365
+      EVIDENCE_UPLOADS_ENABLED: true
+      HIDE_COMPANY_RESPONSES: false
+      KYC_PLACEHOLDER_ENABLED: false
+      EVIDENCE_MAX_BYTES: 5242880
+      EVIDENCE_ALLOWED_MIME_TYPES: application/pdf,image/png,image/jpeg
+      MAIL_FROM: noreply@ghosting-index.local
+      MAIL_DEV_INBOX_URL: http://localhost:8025
+      MFA_ISSUER: Ghosting Index
+      UPLOADS_DIR: var/evidence
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm db:migrate
+
+      - run: pnpm lint
+
+      - run: pnpm test
+
+      - run: pnpm build
