@@ -10,22 +10,22 @@ importers:
     dependencies:
       '@angular/common':
         specifier: ~21.1.0
-        version: 21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2)
+        version: 21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/compiler':
-        specifier: ~21.1.0
-        version: 21.1.6
+        specifier: ~21.2.20
+        version: 21.2.28
       '@angular/core':
         specifier: ~21.1.0
-        version: 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)
+        version: 21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)
       '@angular/forms':
         specifier: ~21.1.0
-        version: 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(rxjs@7.8.2)
+        version: 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/platform-browser':
         specifier: ~21.1.0
-        version: 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))
+        version: 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))
       '@angular/router':
         specifier: ~21.1.0
-        version: 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(rxjs@7.8.2)
+        version: 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@nestjs/common':
         specifier: ^11.0.0
         version: 11.1.16(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.14)(rxjs@7.8.2)(supports-color@8.1.1)
@@ -116,13 +116,13 @@ importers:
         version: 21.1.5
       '@angular/build':
         specifier: ~21.1.0
-        version: 21.1.5(@angular/compiler-cli@21.1.6(@angular/compiler@21.1.6)(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@21.1.6)(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(postcss@8.5.8)(sass-embedded@1.98.0)(supports-color@8.1.1)(terser@5.51.4)(tslib@2.8.1)(typescript@5.9.3)(vitest@4.0.18(@types/node@20.19.9)(jiti@2.6.1)(jsdom@27.4.0(@noble/hashes@2.0.1)(supports-color@8.1.1))(less@4.6.3)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.51.4)(yaml@2.8.2))(yaml@2.8.2)
+        version: 21.1.5(@angular/compiler-cli@21.1.6(@angular/compiler@21.2.28)(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@21.2.28)(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(postcss@8.5.8)(sass-embedded@1.98.0)(supports-color@8.1.1)(terser@5.51.4)(tslib@2.8.1)(typescript@5.9.3)(vitest@4.0.18(@types/node@20.19.9)(jiti@2.6.1)(jsdom@27.4.0(@noble/hashes@2.0.1)(supports-color@8.1.1))(less@4.6.3)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.51.4)(yaml@2.8.2))(yaml@2.8.2)
       '@angular/cli':
         specifier: ~21.1.0
         version: 21.1.5(@types/node@20.19.9)(supports-color@8.1.1)
       '@angular/compiler-cli':
         specifier: ~21.1.0
-        version: 21.1.6(@angular/compiler@21.1.6)(supports-color@8.1.1)(typescript@5.9.3)
+        version: 21.1.6(@angular/compiler@21.2.28)(supports-color@8.1.1)(typescript@5.9.3)
       '@angular/language-service':
         specifier: ~21.1.0
         version: 21.1.6
@@ -137,7 +137,7 @@ importers:
         version: 11.1.16(@nestjs/common@11.1.16(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.1.14)(rxjs@7.8.2)(supports-color@8.1.1))(@nestjs/core@11.1.16)(@nestjs/platform-express@11.1.16)
       '@nx/angular':
         specifier: 22.5.4
-        version: 22.5.4(c06e8d8ea367fa78fe62e473e4eba626)
+        version: 22.5.4(b0e211f273560bae514036e4d06a9f5c)
       '@nx/eslint':
         specifier: 22.5.4
         version: 22.5.4(@babel/traverse@7.29.0(supports-color@8.1.1))(@swc-node/register@1.11.1(@swc/core@1.15.18(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@8.1.1)(typescript@5.9.3))(@swc/core@1.15.18(@swc/helpers@0.5.19))(@zkochan/js-yaml@0.0.7)(debug@4.4.3(supports-color@8.1.1))(eslint@9.39.4(jiti@2.6.1)(supports-color@8.1.1))(nx@22.5.4(@swc-node/register@1.11.1(@swc/core@1.15.18(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@8.1.1)(typescript@5.9.3))(@swc/core@1.15.18(@swc/helpers@0.5.19))(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(supports-color@8.1.1)
@@ -479,8 +479,8 @@ packages:
       typescript:
         optional: true
 
-  '@angular/compiler@21.1.6':
-    resolution: {integrity: sha512-8RFdfbWTyx+OiRkiK2LsYPuhv8b65S3x/4+98kZRCrzP6YNjq/qsuqpfMUIKwnjok78FfhGyEx4I5LOV3Vkabw==}
+  '@angular/compiler@21.2.28':
+    resolution: {integrity: sha512-2Wrg4u+3Bcdev6mk4+Ya9WQJGh5Xm7R3jyNhn53Ud8UO6RY3D3zidWMCnTZb0LacfMhz3l1+vxfNHrM/mpuLQw==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
   '@angular/core@21.1.6':
@@ -9213,12 +9213,12 @@ snapshots:
       eslint: 9.39.4(jiti@2.6.1)(supports-color@8.1.1)
       typescript: 5.9.3
 
-  '@angular/build@21.1.5(@angular/compiler-cli@21.1.6(@angular/compiler@21.1.6)(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@21.1.6)(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(postcss@8.5.8)(sass-embedded@1.98.0)(supports-color@8.1.1)(terser@5.51.4)(tslib@2.8.1)(typescript@5.9.3)(vitest@4.0.18(@types/node@20.19.9)(jiti@2.6.1)(jsdom@27.4.0(@noble/hashes@2.0.1)(supports-color@8.1.1))(less@4.6.3)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.51.4)(yaml@2.8.2))(yaml@2.8.2)':
+  '@angular/build@21.1.5(@angular/compiler-cli@21.1.6(@angular/compiler@21.2.28)(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@21.2.28)(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(postcss@8.5.8)(sass-embedded@1.98.0)(supports-color@8.1.1)(terser@5.51.4)(tslib@2.8.1)(typescript@5.9.3)(vitest@4.0.18(@types/node@20.19.9)(jiti@2.6.1)(jsdom@27.4.0(@noble/hashes@2.0.1)(supports-color@8.1.1))(less@4.6.3)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.51.4)(yaml@2.8.2))(yaml@2.8.2)':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.2101.5
-      '@angular/compiler': 21.1.6
-      '@angular/compiler-cli': 21.1.6(@angular/compiler@21.1.6)(supports-color@8.1.1)(typescript@5.9.3)
+      '@angular/compiler': 21.2.28
+      '@angular/compiler-cli': 21.1.6(@angular/compiler@21.2.28)(supports-color@8.1.1)(typescript@5.9.3)
       '@babel/core': 7.28.5(supports-color@8.1.1)
       '@babel/helper-annotate-as-pure': 7.27.3
       '@babel/helper-split-export-declaration': 7.24.7
@@ -9247,8 +9247,8 @@ snapshots:
       vite: 7.3.0(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(sass-embedded@1.98.0)(sass@1.97.1)(terser@5.51.4)(yaml@2.8.2)
       watchpack: 2.5.0
     optionalDependencies:
-      '@angular/core': 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)
-      '@angular/platform-browser': 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))
+      '@angular/core': 21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)
+      '@angular/platform-browser': 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))
       less: 4.6.3
       lmdb: 3.4.4
       postcss: 8.5.8
@@ -9293,15 +9293,15 @@ snapshots:
       - chokidar
       - supports-color
 
-  '@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2)':
+  '@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)
+      '@angular/core': 21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@angular/compiler-cli@21.1.6(@angular/compiler@21.1.6)(supports-color@8.1.1)(typescript@5.9.3)':
+  '@angular/compiler-cli@21.1.6(@angular/compiler@21.2.28)(supports-color@8.1.1)(typescript@5.9.3)':
     dependencies:
-      '@angular/compiler': 21.1.6
+      '@angular/compiler': 21.2.28
       '@babel/core': 7.28.5(supports-color@8.1.1)
       '@jridgewell/sourcemap-codec': 1.5.5
       chokidar: 5.0.0
@@ -9315,39 +9315,39 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@angular/compiler@21.1.6':
+  '@angular/compiler@21.2.28':
     dependencies:
       tslib: 2.8.1
 
-  '@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)':
+  '@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)':
     dependencies:
       rxjs: 7.8.2
       tslib: 2.8.1
     optionalDependencies:
-      '@angular/compiler': 21.1.6
+      '@angular/compiler': 21.2.28
 
-  '@angular/forms@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(rxjs@7.8.2)':
+  '@angular/forms@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/common': 21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)
-      '@angular/platform-browser': 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))
+      '@angular/common': 21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)
+      '@angular/platform-browser': 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))
       '@standard-schema/spec': 1.1.0
       rxjs: 7.8.2
       tslib: 2.8.1
 
   '@angular/language-service@21.1.6': {}
 
-  '@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))':
+  '@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))':
     dependencies:
-      '@angular/common': 21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)
+      '@angular/common': 21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)
       tslib: 2.8.1
 
-  '@angular/router@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(rxjs@7.8.2)':
+  '@angular/router@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(rxjs@7.8.2)':
     dependencies:
-      '@angular/common': 21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2)
-      '@angular/core': 21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)
-      '@angular/platform-browser': 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))
+      '@angular/common': 21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)
+      '@angular/platform-browser': 21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))
       rxjs: 7.8.2
       tslib: 2.8.1
 
@@ -11692,7 +11692,7 @@ snapshots:
     dependencies:
       consola: 3.4.2
 
-  '@nx/angular@22.5.4(c06e8d8ea367fa78fe62e473e4eba626)':
+  '@nx/angular@22.5.4(b0e211f273560bae514036e4d06a9f5c)':
     dependencies:
       '@angular-devkit/core': 21.1.5
       '@angular-devkit/schematics': 21.1.5
@@ -11716,7 +11716,7 @@ snapshots:
       tslib: 2.8.1
       webpack-merge: 5.10.0
     optionalDependencies:
-      '@angular/build': 21.1.5(@angular/compiler-cli@21.1.6(@angular/compiler@21.1.6)(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@21.1.6)(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.1.6)(rxjs@7.8.2)))(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(postcss@8.5.8)(sass-embedded@1.98.0)(supports-color@8.1.1)(terser@5.51.4)(tslib@2.8.1)(typescript@5.9.3)(vitest@4.0.18(@types/node@20.19.9)(jiti@2.6.1)(jsdom@27.4.0(@noble/hashes@2.0.1)(supports-color@8.1.1))(less@4.6.3)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.51.4)(yaml@2.8.2))(yaml@2.8.2)
+      '@angular/build': 21.1.5(@angular/compiler-cli@21.1.6(@angular/compiler@21.2.28)(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@21.2.28)(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(@angular/platform-browser@21.1.6(@angular/common@21.1.6(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.1.6(@angular/compiler@21.2.28)(rxjs@7.8.2)))(@types/node@20.19.9)(jiti@2.6.1)(less@4.6.3)(postcss@8.5.8)(sass-embedded@1.98.0)(supports-color@8.1.1)(terser@5.51.4)(tslib@2.8.1)(typescript@5.9.3)(vitest@4.0.18(@types/node@20.19.9)(jiti@2.6.1)(jsdom@27.4.0(@noble/hashes@2.0.1)(supports-color@8.1.1))(less@4.6.3)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.51.4)(yaml@2.8.2))(yaml@2.8.2)
     transitivePeerDependencies:
       - '@babel/traverse'
       - '@module-federation/enhanced'
